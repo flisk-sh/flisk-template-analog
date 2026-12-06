@@ -47,6 +47,14 @@ jobs:
           PY
       - name: Build the image
         run: docker build -t template .
+      - name: Check image ownership
+        run: |
+          docker run --rm --network none --entrypoint sh template -ec 'test "$(id -u)" != 0 && test -O package-lock.json && test -O node_modules'
+          history=$(docker history --no-trunc --format '{{.CreatedBy}}' template)
+          if grep -Fq 'chown -R node:node' <<< "$history"; then
+            echo "The build duplicates node_modules in an ownership layer"
+            exit 1
+          fi
       - name: Run it and expect HTTP 200 on the health path
         run: |
           HEALTH_PATH=$(python3 -c 'import json;print(json.load(open("service.json"))["healthCheckPath"])')
