@@ -4,7 +4,7 @@
 
 **Notes:** scaffolder runs at build time; installs npm 11.21.1 because the template's `$vite`/`$vitest` overrides fail on npm 10; `npm install` because the scaffold has no lockfile; installs git because create-analog runs `git init` even with `--skipGit`; production build served by the Nitro server (`npm run preview`), which reads `PORT` and `HOST`; the Vite dev server ran out of memory under `flisk up`
 
-Flisk bring-your-own template. The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk/blob/main/docs/byo.md).
+Flisk bring-your-own template. The container contract is in [docs/byo.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/byo.md).
 
 ## Check it
 
