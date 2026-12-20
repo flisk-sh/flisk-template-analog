@@ -10,7 +10,7 @@ USER node
 RUN npm create analog@2.9.7 app -- --template latest --skipTailwind --analogSFC=false --skipGit </dev/null
 WORKDIR /work/app
 # The scaffold writes no lockfile, so `npm ci` cannot run.
-RUN npm install
+RUN npm install --ignore-scripts
 # Build here and serve the production server: the Vite dev server ran out of heap (~250 MB) bundling dependencies
 # on the first request inside the memory limit `flisk up` gives a container, so Traefik never saw it healthy.
 RUN npm run build
