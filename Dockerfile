@@ -1,5 +1,5 @@
 # A real create-analog app: the scaffolder runs at build time.
-FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 # create-analog runs `git init` even with --skipGit.
 RUN apk add --no-cache git
 # The template pins vite/vitest with "$ref" overrides that npm 10 cannot resolve, so use a published npm 11.
