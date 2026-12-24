@@ -9,9 +9,9 @@
   "webUi": true,
   "template": {
     "id": "analog",
-    "label": "Analog (create-analog)",
+    "label": "Angular (create-analog)",
     "upstream": "npm create analog@latest",
-    "description": "A real create-analog app (Angular), production build served by Nitro",
-    "notes": "Scaffolder runs at build time; installs npm 11.21.1 because the template's vite/vitest overrides fail on npm 10, and git because create-analog runs git init; builds at image build time and serves the Nitro production server, because the Vite dev server ran out of memory under flisk up."
+    "description": "A working Angular app (Analog): a page, an API and tests, served by Nitro",
+    "notes": "The app's code is in this repository; the image installs from the lockfile and runs the production build. It reads PORT and listens on 0.0.0.0."
   }
 }
