@@ -16,3 +16,7 @@ updates:
       npm:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # @angular/build and @angular/compiler-cli 22 want TypeScript 6 (">=6.0 <6.1"), so npm refuses to install. Remove this when they take 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
